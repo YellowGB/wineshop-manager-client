@@ -1,11 +1,75 @@
 <UserControl x:Class="WineshopManagerClient.Pages.WinesPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:WineshopManagerClient.Converters">
 
-    <Grid>
-        <TextBlock Text="Wines"
-                   FontSize="32" FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center" />
+    <!-- Converters are declared here so the DataGrid columns can use them.
+         Think of it like registering a Vue filter/computed that the template can reference. -->
+    <UserControl.Resources>
+        <converters:StockBadgeColorConverter x:Key="StockBadgeColor" />
+        <converters:StockBadgeTextConverter x:Key="StockBadgeText" />
+    </UserControl.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Page title -->
+        <TextBlock Grid.Row="0"
+                   Text="Wines"
+                   FontSize="28" FontWeight="Bold"
+                   Margin="0,0,0,16" />
+
+        <!-- Error message (hidden by default) -->
+        <TextBlock x:Name="ErrorText"
+                   Grid.Row="1"
+                   Foreground="Red" FontSize="13"
+                   Visibility="Collapsed"
+                   Margin="0,0,0,8" />
+
+        <!-- The DataGrid: a built-in WPF table component.
+             ItemsSource is like :items in Vue — the data it displays.
+             AutoGenerateColumns="False" means we define columns manually. -->
+        <DataGrid x:Name="WinesGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="1"
+                  BorderBrush="#E5E7EB"
+                  RowBackground="White"
+                  AlternatingRowBackground="#F9FAFB"
+                  ColumnHeaderHeight="40"
+                  RowHeight="36">
+
+            <DataGrid.Columns>
+                <!-- Simple text columns: Binding tells WPF which property to display -->
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                <DataGridTextColumn Header="Type" Binding="{Binding WineType.Name}" Width="100" />
+                <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="80" />
+
+                <!-- Stock badge column: uses a DataTemplate for custom rendering.
+                     This is like a Vue <template #item> slot — you define exactly what to render. -->
+                <DataGridTemplateColumn Header="Stock" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Background="{Binding IsLowStock, Converter={StaticResource StockBadgeColor}}"
+                                    CornerRadius="4"
+                                    Padding="6,2"
+                                    HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding IsLowStock, Converter={StaticResource StockBadgeText}}"
+                                           Foreground="White"
+                                           FontSize="11" FontWeight="SemiBold" />
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </UserControl>

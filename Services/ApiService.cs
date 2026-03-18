@@ -2,6 +2,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
+using WineshopManagerClient.Models;
 
 namespace WineshopManagerClient.Services;
 
@@ -43,5 +44,15 @@ public class ApiService
     {
         [JsonPropertyName("token")]
         public string Token { get; set; } = "";
+    }
+
+    // GET /wines — returns the full list of wines from the API.
+    public async Task<List<Wine>> GetWinesAsync()
+    {
+        var response = await _httpClient.GetAsync("wines");
+        response.EnsureSuccessStatusCode();
+
+        var wines = await response.Content.ReadFromJsonAsync<List<Wine>>();
+        return wines ?? [];
     }
 }
