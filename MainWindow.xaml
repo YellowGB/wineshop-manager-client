@@ -5,9 +5,35 @@
         WindowStartupLocation="CenterScreen">
 
     <Grid>
-        <TextBlock Text="Wineshop Manager"
-                   FontSize="32" FontWeight="Bold"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="#1E1B2E">
+            <StackPanel Margin="0,20,0,0">
+                <TextBlock Text="🍷 Wineshop"
+                           Foreground="White" FontSize="18" FontWeight="Bold"
+                           Margin="16,0,0,24" />
+
+                <Button Content="Home"
+                        Click="HomeButton_Click"
+                        Background="Transparent" Foreground="White"
+                        BorderThickness="0" FontSize="14"
+                        Padding="16,10" HorizontalContentAlignment="Left"
+                        Cursor="Hand" />
+
+                <Button Content="Wines"
+                        Click="WinesButton_Click"
+                        Background="Transparent" Foreground="White"
+                        BorderThickness="0" FontSize="14"
+                        Padding="16,10" HorizontalContentAlignment="Left"
+                        Cursor="Hand" />
+            </StackPanel>
+        </Border>
+
+        <!-- Content area — like <router-view /> in Vue -->
+        <ContentControl x:Name="ContentArea" Grid.Column="1" />
     </Grid>
 </Window>
