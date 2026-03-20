@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using WineshopManagerClient.Services;
 
 namespace WineshopManagerClient.Pages;
 
@@ -18,7 +19,7 @@ public partial class WinesPage : UserControl
     {
         try
         {
-            var wines = await App.ApiService.GetWinesAsync();
+            var wines = await ApiService.Instance.GetWinesAsync();
 
             // ItemsSource is how you feed data into a DataGrid.
             // Once set, the grid renders one row per item in the list.

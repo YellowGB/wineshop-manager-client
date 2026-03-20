@@ -1,20 +1,15 @@
 ﻿using System.Windows;
-using WineshopManagerClient.Services;
 
 namespace WineshopManagerClient;
 
 public partial class App : Application
 {
-    // One shared instance for the whole app — this holds the JWT token.
-    // Any future window/page that needs to call the API receives this same instance.
-    public static ApiService ApiService { get; } = new();
-
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
         // Step 1: Show login window. ShowDialog() blocks until the window closes.
-        var loginWindow = new LoginWindow(ApiService);
+        var loginWindow = new LoginWindow();
         var loggedIn = loginWindow.ShowDialog() == true;
 
         if (!loggedIn)

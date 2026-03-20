@@ -6,8 +6,12 @@ using WineshopManagerClient.Models;
 
 namespace WineshopManagerClient.Services;
 
-public class ApiService
+public sealed class ApiService
 {
+    public static ApiService Instance { get; } = new();
+
+    private ApiService() { }
+
     private readonly HttpClient _httpClient = new()
     {
         BaseAddress = new Uri("http://localhost:5180/api/")

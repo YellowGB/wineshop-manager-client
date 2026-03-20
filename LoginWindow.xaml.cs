@@ -5,12 +5,9 @@ namespace WineshopManagerClient;
 
 public partial class LoginWindow : Window
 {
-    private readonly ApiService _apiService;
-
-    public LoginWindow(ApiService apiService)
+    public LoginWindow()
     {
         InitializeComponent();
-        _apiService = apiService;
     }
 
     private async void LoginButton_Click(object sender, RoutedEventArgs e)
@@ -32,7 +29,7 @@ public partial class LoginWindow : Window
 
         try
         {
-            var token = await _apiService.LoginAsync(email, password);
+            var token = await ApiService.Instance.LoginAsync(email, password);
 
             if (token is null)
             {
@@ -41,7 +38,7 @@ public partial class LoginWindow : Window
             }
 
             // Store the token — all future API calls will include it automatically
-            _apiService.SetToken(token);
+            ApiService.Instance.SetToken(token);
 
             DialogResult = true;
             Close();
